@@ -70,7 +70,7 @@ with st.form("prediction_form"):
             "Daily Usage Hours",
             min_value=0.0,
             max_value=24.0,
-            value=0.0,
+            value=  ,
             step=0.5
         )
 
@@ -78,7 +78,7 @@ with st.form("prediction_form"):
             "Social Media Hours",
             min_value=0.0,
             max_value=24.0,
-            value=0.0,
+            value=  ,
             step=0.5
         )
 
@@ -86,7 +86,7 @@ with st.form("prediction_form"):
             "Gaming Hours",
             min_value=0.0,
             max_value=24.0,
-            value=0.0,
+            value=  ,
             step=0.5
         )
 
@@ -98,21 +98,21 @@ with st.form("prediction_form"):
             "Apps Used Daily",
             min_value=0,
             max_value=100,
-            value=0
+            value= 
         )
 
         phone_checks = st.number_input(
             "Phone Checks Per Day",
             min_value=0,
             max_value=1000,
-            value=0
+            value= 
         )
 
         sleep = st.number_input(
             "Sleep Hours",
             min_value=0.0,
             max_value=24.0,
-            value=0.0,
+            value=  ,
             step=0.5
         )
 
