@@ -50,7 +50,7 @@ with st.form("prediction_form"):
         if aachyuth > daily_usage:
              st.error("Error: Social Media + Gaming hours cannot exceed Daily Usage!")
        
-       else:
+        else:
           st.success("Your daily usage hours are valid!")
             
 
