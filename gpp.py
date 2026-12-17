@@ -33,6 +33,12 @@ st.subheader("Enter Your Usage Details")
 with st.form("prediction_form"):
 
     col1, col2 = st.columns(2)
+aachyuth=social_media+gaming 
+        if aachyuth > daily_usage:
+             st.error("Error: Social Media + Gaming hours cannot exceed Daily Usage!")
+       
+        else:
+          st.success("Your daily usage hours are valid!")    
 
     with col1:
         daily_usage = st.number_input(
@@ -46,12 +52,8 @@ with st.form("prediction_form"):
         gaming = st.number_input(
             "Gaming Hours", 0.0, 24.0, 0.0
         )
-        aachyuth=social_media+gaming 
-        if aachyuth > daily_usage:
-             st.error("Error: Social Media + Gaming hours cannot exceed Daily Usage!")
-       
-        else:
-          st.success("Your daily usage hours are valid!")
+        
+   
             
 
     with col2:
