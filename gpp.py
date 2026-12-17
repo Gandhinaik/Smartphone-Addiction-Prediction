@@ -57,7 +57,7 @@ with st.form("prediction_form"):
         )
 
         sleep = st.number_input(
-            "Sleep Hours", 0.0, 24.0, 7
+            "Sleep Hours", 0.0, 24.0, 8.0
         )
 
     submitted = st.form_submit_button(
