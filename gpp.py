@@ -70,7 +70,7 @@ with st.form("prediction_form"):
             "Daily Usage Hours",
             min_value=0.0,
             max_value=24.0,
-            value= ,
+            value=None,
             step=0.5
         )
 
