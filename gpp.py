@@ -36,7 +36,7 @@ with st.form("prediction_form"):
 
     with col1:
         daily_usage = st.number_input(
-            "Daily Usage Hours", 0.0, 24.0, 5.0
+            "Daily Usage Hours", 0.0, 24.0, 0.0
         )
 
         social_media = st.number_input(
