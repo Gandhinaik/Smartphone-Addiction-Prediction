@@ -2,18 +2,18 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import re
 
 # ==========================================================
 # 1. PAGE CONFIGURATION
 # ==========================================================
 
 st.set_page_config(
-    page_title="Digital Wellness | AI Predictor",
+    page_title="Smartphone Addiction Predictor",
     page_icon="📱",
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
 
 # ==========================================================
 # 2. LOAD MODEL AND FEATURES
@@ -41,13 +41,9 @@ except Exception as e:
 st.markdown("""
 <style>
 
-/* Main application */
-
 .stApp {
     background-color: #F5F7FB;
 }
-
-/* Main content */
 
 .block-container {
     padding-top: 2rem;
@@ -55,66 +51,12 @@ st.markdown("""
     max-width: 1250px;
 }
 
-/* Header */
-
-.hero {
-    background: linear-gradient(120deg, #172554, #2563EB);
-    padding: 35px;
-    border-radius: 18px;
-    color: white;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    color: white;
-    font-size: 34px;
-    font-weight: 800;
-}
-
-.hero p {
-    color: #DBEAFE;
-    font-size: 16px;
-}
-
-/* Section heading */
-
-.section-title {
-    font-size: 23px;
-    font-weight: 750;
-    color: #172554;
-    margin-bottom: 5px;
-}
-
-/* Prediction card */
-
-.result-card {
-    padding: 25px;
-    border-radius: 16px;
-    margin-top: 15px;
-    margin-bottom: 15px;
-}
-
-.result-card h2 {
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.result-card p {
-    font-size: 16px;
-    line-height: 1.7;
-}
-
-/* Metric cards */
-
 div[data-testid="stMetric"] {
     background-color: white;
     padding: 18px;
     border-radius: 14px;
     border: 1px solid #E5E7EB;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
-
-/* Form container */
 
 div[data-testid="stForm"] {
     background-color: white;
@@ -123,11 +65,9 @@ div[data-testid="stForm"] {
     border: 1px solid #E5E7EB;
 }
 
-/* Buttons */
-
 .stButton > button,
 .stFormSubmitButton > button {
-    background: linear-gradient(90deg, #2563EB, #1D4ED8);
+    background-color: #2563EB;
     color: white;
     border-radius: 10px;
     border: none;
@@ -136,27 +76,8 @@ div[data-testid="stForm"] {
     width: 100%;
 }
 
-/* Sidebar */
-
 section[data-testid="stSidebar"] {
     background-color: #EFF6FF;
-}
-
-/* Information cards */
-
-.info-card {
-    background: white;
-    padding: 20px;
-    border-radius: 14px;
-    border: 1px solid #E5E7EB;
-    height: 100%;
-}
-
-.footer {
-    text-align: center;
-    color: #64748B;
-    padding: 20px;
-    font-size: 13px;
 }
 
 </style>
@@ -175,32 +96,31 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown("### 🎯 About This Project")
+    st.subheader("🎯 About This Project")
 
     st.write(
         """
-        This application uses a Machine Learning
-        model (Random Forest Regression) to estimate
-        smartphone addiction levels based on
-        daily smartphone usage patterns.
+        This application uses a Random Forest
+        Regression model to estimate smartphone
+        addiction scores based on daily usage patterns.
         """
     )
 
     st.divider()
 
-    st.markdown("### 📊 Features")
+    st.subheader("📊 Features")
 
     st.markdown("""
-    - AI-based prediction
-    - Usage analytics
-    - Personalized suggestions
+    - Machine Learning prediction
+    - Smartphone usage analytics
+    - Personalized recommendations
     - Digital wellness checklist
-    - Healthy lifestyle tips
+    - Healthy lifestyle suggestions
     """)
 
     st.divider()
 
-    st.markdown("### 🤖 Model Information")
+    st.subheader("🤖 Model Information")
 
     st.info("""
     Algorithm: Random Forest Regressor
@@ -210,72 +130,34 @@ with st.sidebar:
     Application: Digital Wellness Analysis
     """)
 
-    st.divider()
-
-    st.caption(
-        "Educational project | Not a medical diagnosis"
-    )
+    st.caption("Educational project | Not a medical diagnosis")
 
 
 # ==========================================================
-# 5. HEADER
+# 5. MAIN TITLE
 # ==========================================================
 
-st.markdown("""
-<div class="hero">
-
-    <h1>📱 Smartphone Addiction Predictor</h1>
-
-    <p>
-    Understand your smartphone habits.
-    Analyze your digital lifestyle.
-    Build a healthier relationship with technology.
-    </p>
-
-    <p>
-    ✨ Powered by Machine Learning
-    </p>
-
-</div>
-""", unsafe_allow_html=True)
-
-
-# ==========================================================
-# 6. INTRODUCTION
-# ==========================================================
-
-st.markdown(
-    '<p class="section-title">👋 Welcome to Your Digital Wellness Dashboard</p>',
-    unsafe_allow_html=True
-)
+st.title("📱 Smartphone Addiction Predictor")
 
 st.write(
-    "Enter your daily smartphone usage details below "
-    "to receive an estimated usage score and personalized "
-    "recommendations."
+    "Enter your daily smartphone usage details "
+    "to estimate your smartphone usage score."
 )
 
 st.divider()
 
 
 # ==========================================================
-# 7. USER INPUT FORM
+# 6. INPUT FORM
 # ==========================================================
 
-st.markdown(
-    '<p class="section-title">📝 Enter Your Usage Details</p>',
-    unsafe_allow_html=True
-)
+st.subheader("📝 Enter Your Usage Details")
 
-st.caption(
-    "Fill in all fields. All values should represent your daily usage."
-)
+st.caption("All values should represent your daily usage.")
 
 with st.form("prediction_form"):
 
     col1, col2 = st.columns(2)
-
-    # LEFT COLUMN
 
     with col1:
 
@@ -308,8 +190,6 @@ with st.form("prediction_form"):
             placeholder="Enter gaming hours"
         )
 
-    # RIGHT COLUMN
-
     with col2:
 
         st.markdown("### ⚙️ Smartphone Activity")
@@ -341,21 +221,100 @@ with st.form("prediction_form"):
             placeholder="Enter sleep hours"
         )
 
-    st.write("")
-
     submitted = st.form_submit_button(
-        "🔍 Predict My Smartphone Usage Level",
+        "🔍 Predict Smartphone Usage Level",
         use_container_width=True
     )
 
 
 # ==========================================================
-# 8. INPUT VALIDATION AND PREDICTION
+# 7. FEATURE NAME MAPPING
+# ==========================================================
+
+def normalize_name(name):
+    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+
+
+# User input values
+
+input_values = {
+
+    "daily_usage": daily_usage if 'daily_usage' in globals() else None,
+    "social_media": social_media if 'social_media' in globals() else None,
+    "gaming": gaming if 'gaming' in globals() else None,
+    "apps": apps if 'apps' in globals() else None,
+    "phone_checks": phone_checks if 'phone_checks' in globals() else None,
+    "sleep": sleep if 'sleep' in globals() else None
+
+}
+
+
+# Different names used in training datasets
+
+feature_aliases = {
+
+    "daily_usage": [
+        "dailyusagehours",
+        "dailyusage",
+        "screentime",
+        "totalusagehours"
+    ],
+
+    "social_media": [
+        "socialmediahours",
+        "timeonsocialmedia",
+        "socialmedia",
+        "socialmediausage",
+        "socialmediausagehours"
+    ],
+
+    "gaming": [
+        "gaminghours",
+        "timeongaming",
+        "gaming",
+        "gamingusagehours"
+    ],
+
+    "apps": [
+        "appsuseddaily",
+        "numberofappsused",
+        "appsused",
+        "numberofapps"
+    ],
+
+    "phone_checks": [
+        "phonechecksperday",
+        "phonechecks",
+        "numberofphonechecks",
+        "phonechecksdaily"
+    ],
+
+    "sleep": [
+        "sleephours",
+        "hoursofsleep",
+        "dailysleephours",
+        "sleepduration"
+    ]
+
+}
+
+
+# Create a reverse mapping
+
+normalized_aliases = {}
+
+for input_key, aliases in feature_aliases.items():
+
+    for alias in aliases:
+
+        normalized_aliases[normalize_name(alias)] = input_key
+
+
+# ==========================================================
+# 8. PREDICTION AND VALIDATION
 # ==========================================================
 
 if submitted:
-
-    # Check empty inputs
 
     values = [
         daily_usage,
@@ -366,82 +325,100 @@ if submitted:
         sleep
     ]
 
+    st.session_state.pop("prediction_result", None)
+
     if any(value is None for value in values):
 
-        st.session_state.pop("prediction_result", None)
+        st.error("⚠️ Please fill in all the fields before predicting.")
 
-        st.error(
-            "⚠️ Please fill in all the fields before predicting."
-        )
+    elif daily_usage <= 0:
 
-    elif daily_usage == 0:
-
-        st.session_state.pop("prediction_result", None)
-
-        st.error(
-            "Daily Usage Hours must be greater than zero."
-        )
+        st.error("Daily Usage Hours must be greater than zero.")
 
     elif social_media + gaming > daily_usage:
 
-        st.session_state.pop("prediction_result", None)
-
         st.error(
-            "Social Media + Gaming hours cannot exceed "
+            "Social Media Hours + Gaming Hours cannot exceed "
             "Daily Usage Hours."
         )
 
-    elif sleep == 0:
+    elif sleep <= 0:
 
-        st.session_state.pop("prediction_result", None)
-
-        st.warning(
-            "Please enter your actual sleep hours."
-        )
+        st.warning("Please enter your actual sleep hours.")
 
     else:
 
         try:
 
-            # Prepare model input using original feature names
+            # Match the trained feature names
 
-            input_values = {
-                "Daily_Usage_Hours": daily_usage,
-                "Social_Media_Hours": social_media,
-                "Gaming_Hours": gaming,
-                "Apps_Used_Daily": apps,
-                "Phone_Checks_Per_Day": phone_checks,
-                "Sleep_Hours": sleep
-            }
+            final_values = {}
 
-            # Ensure feature order matches model training
+            missing_features = []
 
-            input_data = pd.DataFrame(
-                [[input_values[feature] for feature in feature_names]],
-                columns=feature_names
-            )
+            for feature in feature_names:
 
-            # Model prediction
+                normalized_feature = normalize_name(feature)
 
-            prediction = float(
-                model.predict(input_data)[0]
-            )
+                input_key = normalized_aliases.get(
+                    normalized_feature
+                )
 
-            prediction = max(0.0, min(10.0, prediction))
+                if input_key is None:
 
-            # Store result to preserve it after UI interactions
+                    missing_features.append(feature)
 
-            st.session_state["prediction_result"] = {
-                "prediction": prediction,
-                "daily_usage": daily_usage,
-                "social_media": social_media,
-                "gaming": gaming,
-                "apps": apps,
-                "phone_checks": phone_checks,
-                "sleep": sleep
-            }
+                else:
 
-            st.success("✅ Prediction completed successfully!")
+                    final_values[feature] = input_values[input_key]
+
+
+            if missing_features:
+
+                st.error(
+                    "The following model features do not have "
+                    "matching input fields: "
+                    + ", ".join(missing_features)
+                )
+
+                st.info(
+                    "Check feature_names.pkl and your original "
+                    "model training dataset. The application "
+                    "must collect every feature used during training."
+                )
+
+            else:
+
+                # Maintain exact training feature order
+
+                input_data = pd.DataFrame(
+                    [[final_values[f] for f in feature_names]],
+                    columns=feature_names
+                )
+
+                # Model prediction
+
+                prediction = float(
+                    model.predict(input_data)[0]
+                )
+
+                prediction = max(0.0, min(10.0, prediction))
+
+                # Save results
+
+                st.session_state["prediction_result"] = {
+
+                    "prediction": prediction,
+                    "daily_usage": daily_usage,
+                    "social_media": social_media,
+                    "gaming": gaming,
+                    "apps": apps,
+                    "phone_checks": phone_checks,
+                    "sleep": sleep
+
+                }
+
+                st.success("✅ Prediction completed successfully!")
 
         except Exception as e:
 
@@ -449,7 +426,7 @@ if submitted:
 
 
 # ==========================================================
-# 9. DISPLAY RESULTS
+# 9. DISPLAY PREDICTION RESULTS
 # ==========================================================
 
 if "prediction_result" in st.session_state:
@@ -465,24 +442,17 @@ if "prediction_result" in st.session_state:
     phone_checks = result["phone_checks"]
     sleep = result["sleep"]
 
-    # Determine category
+    # Category classification
 
     if prediction <= 3:
 
         category = "Low"
         color = "#16A34A"
-        background = "#DCFCE7"
-
-        message = (
-            "🎉 Great job! Keep maintaining your healthy "
-            "digital habits."
-        )
+        message = "🎉 Great job! Keep maintaining your healthy habits."
 
         description = (
-            "Your estimated smartphone usage level is low. "
-            "You appear to be maintaining a balanced digital "
-            "routine. Continue using your smartphone productively "
-            "and spend time on offline activities."
+            "Your estimated smartphone usage score is low. "
+            "Continue maintaining a balanced digital routine."
         )
 
         action_title = "🌱 Maintain Your Healthy Habits"
@@ -491,16 +461,11 @@ if "prediction_result" in st.session_state:
 
         category = "Moderate"
         color = "#D97706"
-        background = "#FEF3C7"
-
-        message = (
-            "💡 You're doing okay, but there's room for improvement!"
-        )
+        message = "💡 There is room for improvement!"
 
         description = (
-            "Your estimated smartphone usage level is moderate. "
-            "Consider reducing unnecessary screen time, limiting "
-            "social media usage, and creating a healthier daily routine."
+            "Your estimated smartphone usage score is moderate. "
+            "Consider reducing unnecessary screen time."
         )
 
         action_title = "💡 Small Changes Make a Big Difference"
@@ -509,129 +474,85 @@ if "prediction_result" in st.session_state:
 
         category = "High"
         color = "#DC2626"
-        background = "#FEE2E2"
-
-        message = (
-            "❤️ It's time to take control of your screen time!"
-        )
+        message = "❤️ Focus on building healthier digital habits!"
 
         description = (
-            "Your estimated smartphone usage level is high. "
-            "Consider setting app limits, taking regular breaks, "
-            "and reducing unnecessary phone usage. Small changes "
-            "can help you build healthier digital habits."
+            "Your estimated smartphone usage score is high. "
+            "Consider setting app limits and taking regular breaks."
         )
 
         action_title = "❤️ Start Building Healthier Habits"
 
 
     # ======================================================
-    # 10. RESULT HEADER
+    # 10. RESULT METRICS
     # ======================================================
 
     st.divider()
 
-    st.markdown(
-        '<p class="section-title">📊 Your Prediction Results</p>',
-        unsafe_allow_html=True
-    )
-
-    st.caption(
-        "Here is your estimated smartphone usage assessment."
-    )
-
-    # Metric cards
+    st.subheader("📊 Your Prediction Results")
 
     col1, col2, col3 = st.columns(3)
 
-    with col1:
-
-        st.metric(
-            "Prediction Score",
-            f"{prediction:.2f} / 10"
-        )
-
-    with col2:
-
-        st.metric(
-            "Estimated Category",
-            category
-        )
-
-    with col3:
-
-        st.metric(
-            "Daily Screen Time",
-            f"{daily_usage:.1f} Hours"
-        )
-
-
-    # ======================================================
-    # 11. PERSONALIZED RESULT MESSAGE
-    # ======================================================
-
-    st.markdown(
-        f"""
-        <div class="result-card"
-             style="background-color:{background};
-                    border-left:7px solid {color};">
-
-            <h2 style="color:{color};">
-                {message}
-            </h2>
-
-            <p>{description}</p>
-
-            <h3 style="color:{color};">
-                Your Estimated Level: {category}
-            </h3>
-
-        </div>
-        """,
-        unsafe_allow_html=True
+    col1.metric(
+        "Prediction Score",
+        f"{prediction:.2f} / 10"
     )
+
+    col2.metric(
+        "Estimated Category",
+        category
+    )
+
+    col3.metric(
+        "Daily Screen Time",
+        f"{daily_usage:.1f} Hours"
+    )
+
+
+    # ======================================================
+    # 11. RESULT MESSAGE
+    # ======================================================
+
+    st.subheader("Your Assessment")
+
+    if category == "Low":
+
+        st.success(message)
+
+    elif category == "Moderate":
+
+        st.warning(message)
+
+    else:
+
+        st.error(message)
+
+    st.write(description)
+
+    st.markdown(f"### Estimated Level: {category}")
 
 
     # ======================================================
     # 12. SCORE INDICATOR
     # ======================================================
 
-    st.markdown("### 📈 Smartphone Usage Score")
+    st.subheader("📈 Smartphone Usage Score")
 
     st.progress(int(prediction * 10))
 
-    st.caption(
-        f"You scored {prediction:.2f} out of 10."
-    )
+    st.caption(f"Your estimated score is {prediction:.2f} out of 10.")
 
-    st.markdown(
-        """
-        <div style="display:flex; justify-content:space-between;
-                    font-size:13px; color:#64748B;">
-            <span>0 - Low</span>
-            <span>3 - Moderate begins</span>
-            <span>6 - High begins</span>
-            <span>10</span>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    st.caption("0–3: Low | Above 3–6: Moderate | Above 6–10: High")
 
 
     # ======================================================
-    # 13. USAGE ANALYTICS DASHBOARD
+    # 13. USAGE ANALYTICS
     # ======================================================
 
     st.divider()
 
-    st.markdown(
-        '<p class="section-title">📈 Your Usage Analytics</p>',
-        unsafe_allow_html=True
-    )
-
-    st.write(
-        "Explore how you spend your time on your smartphone."
-    )
+    st.subheader("📈 Your Usage Analytics")
 
     tab1, tab2 = st.tabs([
         "📊 Activity Analysis",
@@ -640,18 +561,25 @@ if "prediction_result" in st.session_state:
 
     with tab1:
 
+        other_usage = max(
+            0,
+            daily_usage - social_media - gaming
+        )
+
         chart_data = pd.DataFrame({
+
             "Activity": [
                 "Social Media",
                 "Gaming",
-                "Other Smartphone Usage"
+                "Other Usage"
             ],
 
             "Hours": [
                 social_media,
                 gaming,
-                max(0, daily_usage - social_media - gaming)
+                other_usage
             ]
+
         })
 
         st.bar_chart(
@@ -661,20 +589,12 @@ if "prediction_result" in st.session_state:
 
         col1, col2, col3 = st.columns(3)
 
-        col1.metric(
-            "Social Media",
-            f"{social_media:.1f} Hrs"
-        )
+        col1.metric("Social Media", f"{social_media:.1f} Hrs")
 
-        col2.metric(
-            "Gaming",
-            f"{gaming:.1f} Hrs"
-        )
+        col2.metric("Gaming", f"{gaming:.1f} Hrs")
 
-        col3.metric(
-            "Other Usage",
-            f"{max(0, daily_usage - social_media - gaming):.1f} Hrs"
-        )
+        col3.metric("Other Usage", f"{other_usage:.1f} Hrs")
+
 
     with tab2:
 
@@ -682,36 +602,27 @@ if "prediction_result" in st.session_state:
 
         with col1:
 
-            st.metric(
-                "Daily Sleep",
-                f"{sleep:.1f} Hours"
-            )
+            st.metric("Daily Sleep", f"{sleep:.1f} Hours")
 
             if sleep >= 7:
 
                 st.success(
                     "Your sleep duration meets the general "
-                    "adult sleep recommendation."
+                    "adult recommendation."
                 )
 
             else:
 
                 st.warning(
-                    "Your sleep duration is below the "
-                    "general adult recommendation of 7 hours."
+                    "Your sleep duration is below the general "
+                    "adult recommendation of 7 hours."
                 )
 
         with col2:
 
-            st.metric(
-                "Phone Checks",
-                f"{phone_checks}"
-            )
+            st.metric("Phone Checks", phone_checks)
 
-            st.metric(
-                "Apps Used",
-                f"{apps}"
-            )
+            st.metric("Apps Used", apps)
 
 
     # ======================================================
@@ -720,16 +631,11 @@ if "prediction_result" in st.session_state:
 
     st.divider()
 
-    st.markdown(
-        '<p class="section-title">💡 Personalized Recommendations</p>',
-        unsafe_allow_html=True
-    )
+    st.subheader("💡 Personalized Recommendations")
 
     st.markdown(f"### {action_title}")
 
     recommendations = []
-
-    # Category-based recommendations
 
     if category == "Low":
 
@@ -755,11 +661,8 @@ if "prediction_result" in st.session_state:
             "Set app timers for social media and gaming.",
             "Keep your phone away during study and work sessions.",
             "Replace unnecessary phone usage with physical activities.",
-            "Consider seeking professional support if phone use "
-            "is disrupting your daily life."
+            "Consider professional support if phone use disrupts daily life."
         ])
-
-    # Additional recommendations based on actual inputs
 
     if social_media > 3:
 
@@ -788,37 +691,24 @@ if "prediction_result" in st.session_state:
             "Consider gradually reducing your overall screen time."
         )
 
-    # Remove duplicate recommendations
-
     recommendations = list(dict.fromkeys(recommendations))
 
     for i, recommendation in enumerate(recommendations, 1):
 
-        st.markdown(
-            f"""
-            <div class="info-card" style="margin-bottom:10px;">
-                <b style="color:#2563EB;">{i}.</b>
-                {recommendation}
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        st.markdown(f"**{i}.** {recommendation}")
 
 
     # ======================================================
-    # 15. DAILY DIGITAL WELLNESS CHECKLIST
+    # 15. DIGITAL WELLNESS CHECKLIST
     # ======================================================
 
     st.divider()
 
-    st.markdown(
-        '<p class="section-title">✅ Daily Digital Wellness Challenge</p>',
-        unsafe_allow_html=True
-    )
+    st.subheader("✅ Daily Digital Wellness Challenge")
 
     st.write(
-        "Complete these healthy habits to build a better "
-        "relationship with your smartphone."
+        "Complete these healthy habits to build "
+        "a better relationship with your smartphone."
     )
 
     habits = [
@@ -837,10 +727,7 @@ if "prediction_result" in st.session_state:
 
         with col1 if i < 3 else col2:
 
-            if st.checkbox(
-                habit,
-                key=f"wellness_{i}"
-            ):
+            if st.checkbox(habit, key=f"wellness_{i}"):
 
                 completed += 1
 
@@ -848,7 +735,7 @@ if "prediction_result" in st.session_state:
 
     st.progress(progress)
 
-    st.write(
+    st.markdown(
         f"### 🏆 Your Daily Progress: {completed}/{len(habits)}"
     )
 
@@ -863,7 +750,7 @@ if "prediction_result" in st.session_state:
     elif completed >= 3:
 
         st.success(
-            "Great progress! Keep building your healthy habits."
+            "Great progress! Keep building healthy habits."
         )
 
     else:
@@ -879,48 +766,36 @@ if "prediction_result" in st.session_state:
 
     st.divider()
 
-    st.markdown(
-        '<p class="section-title">🌟 Healthy Digital Habits</p>',
-        unsafe_allow_html=True
-    )
+    st.subheader("🌟 Healthy Digital Habits")
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
 
-        st.markdown("""
-        <div class="info-card">
-            <h3>🌙 Better Sleep</h3>
-            <p>
-            Avoid unnecessary smartphone usage before bedtime.
-            Maintain a consistent sleeping routine.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.info("""
+        🌙 **Better Sleep**
+
+        Avoid unnecessary smartphone usage before bedtime.
+        Maintain a consistent sleeping routine.
+        """)
 
     with col2:
 
-        st.markdown("""
-        <div class="info-card">
-            <h3>🚶 Stay Active</h3>
-            <p>
-            Spend time walking, exercising, reading,
-            and participating in offline activities.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.info("""
+        🚶 **Stay Active**
+
+        Spend time walking, exercising, reading,
+        and participating in offline activities.
+        """)
 
     with col3:
 
-        st.markdown("""
-        <div class="info-card">
-            <h3>📵 Take Breaks</h3>
-            <p>
-            Take regular breaks from your smartphone
-            and focus on important daily activities.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.info("""
+        📵 **Take Breaks**
+
+        Take regular breaks from your smartphone
+        and focus on important daily activities.
+        """)
 
 
     # ======================================================
@@ -929,48 +804,29 @@ if "prediction_result" in st.session_state:
 
     st.divider()
 
-    st.warning(
-        """
-        ⚠️ Disclaimer:
+    st.warning("""
+    **Disclaimer**
 
-        This application provides estimated smartphone usage
-        scores based on a Machine Learning model and its
-        training dataset.
+    This application provides estimated smartphone usage
+    scores based on a Machine Learning model and its training
+    dataset.
 
-        Low, Moderate, and High categories are illustrative
-        score ranges, not clinically validated diagnostic
-        thresholds.
+    Low, Moderate, and High categories are illustrative score
+    ranges, not clinically validated diagnostic thresholds.
 
-        This application is intended for educational and
-        digital wellness awareness purposes only.
-        It is not a medical diagnosis.
-        """
-    )
+    This application is intended for educational and digital
+    wellness awareness purposes only. It is not a medical diagnosis.
+    """)
 
 
 # ==========================================================
 # 18. FOOTER
 # ==========================================================
 
-st.markdown("""
-<div class="footer">
+st.divider()
 
-    <hr>
+st.caption(
+    "Smartphone Addiction Prediction System | "
+    "Python | Streamlit | Pandas | Scikit-learn"
+)
 
-    <p>
-    📱 Smartphone Addiction Prediction System
-    </p>
-
-    <p>
-    Built with Python | Streamlit | Pandas | Scikit-learn
-    </p>
-
-    <p>
-    AI-Powered Digital Wellness Application
-    </p>
-
-</div>
-""", unsafe_allow_html=True)
-
-
-          
