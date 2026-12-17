@@ -69,7 +69,7 @@ with col2:
             "Sleep Hours", 0.0, 24.0, 0.0
         )
 
-    submitted = st.form_submit_button(
+submitted = st.form_submit_button(
         "Predict Addiction Level",
         use_container_width=True
     )
