@@ -40,7 +40,7 @@ if aachyuth > daily_usage:
 else:
           st.success("Your daily usage hours are valid!")    
 
-    with col1:
+with col1:
         daily_usage = st.number_input(
             "Daily Usage Hours", 0.0, 24.0, 0.0
         )
@@ -56,7 +56,7 @@ else:
    
             
 
-    with col2:
+with col2:
         apps = st.number_input(
             "Apps Used Daily", 0, 100, 0
         )
