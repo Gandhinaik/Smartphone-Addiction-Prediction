@@ -40,24 +40,24 @@ with st.form("prediction_form"):
         )
 
         social_media = st.number_input(
-            "Social Media Hours", 0.0, 24.0, 2.0
+            "Social Media Hours", 0.0, 24.0, 0.0
         )
 
         gaming = st.number_input(
-            "Gaming Hours", 0.0, 24.0, 1.0
+            "Gaming Hours", 0.0, 24.0, 0.0
         )
 
     with col2:
         apps = st.number_input(
-            "Apps Used Daily", 0, 100, 10
+            "Apps Used Daily", 0, 100, 0.0
         )
 
         phone_checks = st.number_input(
-            "Phone Checks Per Day", 0, 1000, 50
+            "Phone Checks Per Day", 0, 1000, 0.0
         )
 
         sleep = st.number_input(
-            "Sleep Hours", 0.0, 24.0, 7.0
+            "Sleep Hours", 0.0, 24.0, 0.0
         )
 
     submitted = st.form_submit_button(
