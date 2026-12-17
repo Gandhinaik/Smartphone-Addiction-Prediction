@@ -70,7 +70,7 @@ with st.form("prediction_form"):
             "Daily Usage Hours",
             min_value=0.0,
             max_value=24.0,
-            value=  ,
+            value= ,
             step=0.5
         )
 
@@ -78,7 +78,7 @@ with st.form("prediction_form"):
             "Social Media Hours",
             min_value=0.0,
             max_value=24.0,
-            value=  ,
+            value= ,
             step=0.5
         )
 
@@ -86,7 +86,7 @@ with st.form("prediction_form"):
             "Gaming Hours",
             min_value=0.0,
             max_value=24.0,
-            value=  ,
+            value= ,
             step=0.5
         )
 
@@ -112,7 +112,7 @@ with st.form("prediction_form"):
             "Sleep Hours",
             min_value=0.0,
             max_value=24.0,
-            value=  ,
+            value= ,
             step=0.5
         )
 
